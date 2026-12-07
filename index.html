@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#E8336D">
-<title>Framepic</title>
+<title>FramePic</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -138,6 +138,59 @@ details .grid3{display:grid;gap:10px;margin-top:10px}
 
 .toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;z-index:50;max-width:92vw;text-align:center}
 
+
+/* Filter: di panel hasil dibungkus, tidak digeser */
+.group .filters{flex-wrap:wrap;overflow:visible;padding-bottom:0}
+
+/* Intro 3D */
+.intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;cursor:pointer;color:#fff;
+  background:radial-gradient(120% 90% at 50% 28%,#2B1B66 0%,#150F2B 55%,#0B0818 100%);
+  padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
+  --w:clamp(74px,21vmin,130px)}
+.intro.leaving{animation:introOut .95s cubic-bezier(.5,0,.9,.4) forwards;pointer-events:none}
+@keyframes introOut{to{opacity:0;transform:scale(1.5);filter:blur(10px)}}
+.intro .glow{position:absolute;width:min(92vw,640px);aspect-ratio:1;max-width:100%;border-radius:50%;
+  background:radial-gradient(circle,rgba(232,51,109,.5),rgba(90,63,214,.28) 45%,transparent 70%);filter:blur(30px);
+  animation:introGlow 4s ease-in-out infinite alternate}
+@keyframes introGlow{from{transform:scale(.8);opacity:.6}to{transform:scale(1.15);opacity:1}}
+.intro-in{position:relative;display:grid;justify-items:center;gap:clamp(10px,3vh,24px);width:100%;min-width:0}
+.scene{perspective:900px;width:100%;height:clamp(190px,34vh,330px);display:grid;place-items:center}
+.tilt{transform-style:preserve-3d;transition:transform .25s ease-out;display:grid;place-items:center}
+.ringwrap{transform-style:preserve-3d;animation:ringIn 1.6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ringIn{from{transform:scale(.2) translateZ(-500px);opacity:0}to{transform:none;opacity:1}}
+.ring{position:relative;width:var(--w);height:calc(var(--w)*1.25);transform-style:preserve-3d;
+  animation:spinA 2.6s cubic-bezier(.12,.7,.2,1) both,spinB 10s linear 2.6s infinite}
+@keyframes spinA{from{transform:rotateX(-14deg) rotateY(-540deg)}to{transform:rotateX(-14deg) rotateY(0deg)}}
+@keyframes spinB{from{transform:rotateX(-14deg) rotateY(0deg)}to{transform:rotateX(-14deg) rotateY(360deg)}}
+.pc{position:absolute;inset:0;border-radius:10px;padding:6px 6px 18px;background:#fff;box-shadow:0 12px 32px rgba(0,0,0,.5);
+  transform:rotateY(calc(var(--i)*45deg)) translateZ(calc(var(--w)*1.5))}
+.pc i{display:block;width:100%;height:100%;border-radius:5px;background:
+  radial-gradient(circle at 27% 38%,rgba(255,255,255,.88) 0 10%,transparent 11%),
+  radial-gradient(ellipse 22% 24% at 27% 82%,rgba(255,255,255,.88) 0 98%,transparent 100%),
+  radial-gradient(circle at 73% 38%,rgba(255,255,255,.88) 0 10%,transparent 11%),
+  radial-gradient(ellipse 22% 24% at 73% 82%,rgba(255,255,255,.88) 0 98%,transparent 100%),
+  linear-gradient(160deg,var(--a),var(--b))}
+.title{display:flex;perspective:700px;font:800 clamp(46px,15vw,118px)/1 var(--f-display);letter-spacing:-.03em;
+  text-shadow:0 6px 0 rgba(0,0,0,.25),0 0 44px rgba(255,92,142,.35);animation:introBob 3s ease-in-out 2.8s infinite alternate}
+@keyframes introBob{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+.title span{display:inline-block;opacity:0;transform-origin:50% 100%;animation:letterIn .95s cubic-bezier(.2,.9,.25,1.15) both;
+  animation-delay:calc(1.1s + var(--k)*.075s)}
+.title .pic{color:#FF5C8E}
+@keyframes letterIn{0%{opacity:0;transform:translate3d(0,40px,-700px) rotateX(-100deg) rotateY(40deg)}55%{opacity:1}100%{opacity:1;transform:none}}
+.by{display:flex;align-items:center;gap:12px;font:500 clamp(13px,3.8vw,19px)/1 var(--f-body);letter-spacing:.32em;text-transform:uppercase;
+  color:#C9C0EE;opacity:0;animation:introFade 1s ease-out 2.3s both}
+.by b{font-weight:700;color:#fff}
+.by::before,.by::after{content:"";width:clamp(22px,8vw,56px);height:2px;background:linear-gradient(90deg,transparent,#FF5C8E)}
+.by::after{background:linear-gradient(90deg,#FF5C8E,transparent)}
+@keyframes introFade{from{opacity:0;transform:translateY(14px) scale(.92);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.skip{position:absolute;left:0;right:0;text-align:center;bottom:max(18px,env(safe-area-inset-bottom,0px));font-size:12px;letter-spacing:.08em;
+  color:#9A91C2;opacity:0;animation:introFade .6s ease-out 1s both}
+@media (prefers-reduced-motion:reduce){
+  .intro .glow,.ringwrap,.ring,.title,.title span,.by,.skip{animation:none!important;opacity:1!important;transform:none}
+  .ring{transform:rotateX(-14deg)!important}
+  .intro.leaving{animation:none;opacity:0;transition:opacity .3s}
+}
+
 @media (min-width:880px){
   .lobby-grid{grid-template-columns:1fr 1fr}
   .result{grid-template-columns:minmax(0,520px) minmax(0,1fr);align-items:start}
@@ -154,11 +207,20 @@ details .grid3{display:grid;gap:10px;margin-top:10px}
 </style>
 </head>
 <body>
+<div id="intro" class="intro" role="presentation" aria-label="FramePic by Dandi">
+  <div class="glow"></div>
+  <div class="intro-in">
+    <div class="scene"><div class="tilt" id="introTilt"><div class="ringwrap"><div class="ring"><div class="pc" style="--i:0;--a:#FF7BA5;--b:#6A4CE0"><i></i></div><div class="pc" style="--i:1;--a:#FFB38A;--b:#E8336D"><i></i></div><div class="pc" style="--i:2;--a:#7DD8FF;--b:#5A3FD6"><i></i></div><div class="pc" style="--i:3;--a:#FFD36E;--b:#FF5C8E"><i></i></div><div class="pc" style="--i:4;--a:#B9A6FF;--b:#2D1E6B"><i></i></div><div class="pc" style="--i:5;--a:#FF9DB8;--b:#8A4BFF"><i></i></div><div class="pc" style="--i:6;--a:#6FE3C1;--b:#3E6FE0"><i></i></div><div class="pc" style="--i:7;--a:#FFC2A0;--b:#C2336D"><i></i></div></div></div></div></div>
+    <div class="title" aria-hidden="true"><span style="--k:0">F</span><span style="--k:1">r</span><span style="--k:2">a</span><span style="--k:3">m</span><span style="--k:4">e</span><span class="pic" style="--k:5">P</span><span class="pic" style="--k:6">i</span><span class="pic" style="--k:7">c</span></div>
+    <div class="by">by <b>Dandi</b></div>
+  </div>
+  <div class="skip">Ketuk untuk lewati</div>
+</div>
 <div class="wrap">
 <header class="top">
   <div class="brand">
     <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="7" width="20" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><rect x="18" y="7" width="20" height="26" rx="4" fill="var(--accent)" fill-opacity=".85" stroke="currentColor" stroke-width="3"/></svg>
-    <span>Framepic</span>
+    <span>FramePic</span>
   </div>
   <div id="status" class="pill" data-k="wait" hidden><span class="dot"></span><span id="statusText">Menunggu</span></div>
 </header>
@@ -350,32 +412,80 @@ const state={
 };
 
 /* ---------- Filter ---------- */
-function sepiaPx(r,g,b,a){const sr=.393*r+.769*g+.189*b,sg=.349*r+.686*g+.168*b,sb=.272*r+.534*g+.131*b;return[r+(sr-r)*a,g+(sg-g)*a,b+(sb-b)*a]}
+/*ENGINE_START*/
+const clampB=v=>v<0?0:v>255?255:v;
+function matOp(m){return p=>{const r=p[0],g=p[1],b=p[2];p[0]=clampB(m[0]*r+m[1]*g+m[2]*b);p[1]=clampB(m[3]*r+m[4]*g+m[5]*b);p[2]=clampB(m[6]*r+m[7]*g+m[8]*b)}}
+function opFor(name,a){
+  if(name==='grayscale'){const k=1-Math.min(1,a);return matOp([.2126+.7874*k,.7152-.7152*k,.0722-.0722*k,.2126-.2126*k,.7152+.2848*k,.0722-.0722*k,.2126-.2126*k,.7152-.7152*k,.0722+.9278*k])}
+  if(name==='sepia'){const k=1-Math.min(1,a);return matOp([.393+.607*k,.769-.769*k,.189-.189*k,.349-.349*k,.686+.314*k,.168-.168*k,.272-.272*k,.534-.534*k,.131+.869*k])}
+  if(name==='saturate')return matOp([.213+.787*a,.715-.715*a,.072-.072*a,.213-.213*a,.715+.285*a,.072-.072*a,.213-.213*a,.715-.715*a,.072+.928*a]);
+  if(name==='hue-rotate'){const t=a*Math.PI/180,c=Math.cos(t),n=Math.sin(t);return matOp([.213+c*.787-n*.213,.715-c*.715-n*.715,.072-c*.072+n*.928,.213-c*.213+n*.143,.715+c*.285+n*.140,.072-c*.072-n*.283,.213-c*.213-n*.787,.715-c*.715+n*.715,.072+c*.928+n*.072])}
+  if(name==='brightness')return p=>{p[0]=clampB(p[0]*a);p[1]=clampB(p[1]*a);p[2]=clampB(p[2]*a)};
+  if(name==='contrast')return p=>{p[0]=clampB((p[0]-128)*a+128);p[1]=clampB((p[1]-128)*a+128);p[2]=clampB((p[2]-128)*a+128)};
+  if(name==='invert'){const k=Math.min(1,a);return p=>{p[0]=p[0]*(1-2*k)+255*k;p[1]=p[1]*(1-2*k)+255*k;p[2]=p[2]*(1-2*k)+255*k}}
+  return p=>{};
+}
+function parseFilter(css){
+  const ops=[],re=/([a-z-]+)\(([-\d.]+)(?:deg)?\)/g;let m;
+  while((m=re.exec(css)))ops.push(opFor(m[1],parseFloat(m[2])));
+  return ops;
+}
+/*ENGINE_END*/
 const FILTERS=[
-  {id:'none',label:'Asli',css:'none',px:null},
-  {id:'mono',label:'Hitam putih',css:'grayscale(1) contrast(1.1)',px:(r,g,b)=>{const v=(.299*r+.587*g+.114*b-128)*1.1+128;return[v,v,v]}},
-  {id:'sepia',label:'Sepia',css:'sepia(.8)',px:(r,g,b)=>sepiaPx(r,g,b,.8)},
-  {id:'warm',label:'Hangat',css:'sepia(.25) saturate(1.3) brightness(1.05)',px:(r,g,b)=>[r*1.1+4,g*1.02,b*.9]},
-  {id:'cool',label:'Sejuk',css:'saturate(1.1) hue-rotate(12deg) brightness(1.03)',px:(r,g,b)=>[r*.94,g,b*1.1+4]},
-  {id:'vintage',label:'Jadul',css:'sepia(.45) contrast(.9) brightness(1.08) saturate(.85)',px:(r,g,b)=>{const p=sepiaPx(r,g,b,.45);return p.map(v=>((v-128)*.9+128)*1.08)}},
-  {id:'rose',label:'Rose',css:'saturate(1.15) brightness(1.06) contrast(.95) sepia(.2) hue-rotate(-20deg)',px:(r,g,b)=>[r*1.06+8,g*.97+2,b*1.02+6]},
-  {id:'film',label:'Film',css:'contrast(1.15) saturate(1.25)',px:(r,g,b)=>{const l=.299*r+.587*g+.114*b;return[r,g,b].map(v=>((l+(v-l)*1.25)-128)*1.15+128)}}
+  {id:'none',label:'Asli',css:'none'},
+  {id:'bright',label:'Cerah',css:'brightness(1.15) contrast(1.05) saturate(1.1)'},
+  {id:'soft',label:'Lembut',css:'contrast(.88) brightness(1.1) saturate(1.1)'},
+  {id:'vivid',label:'Vivid',css:'saturate(1.7) contrast(1.08)'},
+  {id:'warm',label:'Hangat',css:'sepia(.25) saturate(1.3) brightness(1.05)'},
+  {id:'golden',label:'Golden',css:'sepia(.35) saturate(1.6) hue-rotate(-10deg) brightness(1.06)'},
+  {id:'peach',label:'Peach',css:'sepia(.2) saturate(1.25) hue-rotate(-12deg) brightness(1.1) contrast(.95)'},
+  {id:'rose',label:'Rose',css:'saturate(1.15) brightness(1.06) contrast(.95) sepia(.2) hue-rotate(-20deg)'},
+  {id:'sunset',label:'Sunset',css:'sepia(.5) saturate(2) hue-rotate(-25deg) contrast(1.05)'},
+  {id:'lilac',label:'Lilac',css:'saturate(1.1) hue-rotate(-35deg) brightness(1.08) contrast(.95)'},
+  {id:'cool',label:'Sejuk',css:'saturate(1.1) hue-rotate(12deg) brightness(1.03)'},
+  {id:'ice',label:'Es',css:'saturate(.9) hue-rotate(15deg) brightness(1.12) contrast(.95)'},
+  {id:'neon',label:'Neon',css:'contrast(1.2) saturate(1.9) hue-rotate(-30deg)'},
+  {id:'vintage',label:'Jadul',css:'sepia(.45) contrast(.9) brightness(1.08) saturate(.85)'},
+  {id:'film',label:'Film',css:'contrast(1.15) saturate(1.25)'},
+  {id:'fade',label:'Pudar',css:'contrast(.8) brightness(1.12) saturate(.75)'},
+  {id:'sepia',label:'Sepia',css:'sepia(.8)'},
+  {id:'coffee',label:'Kopi',css:'sepia(1) saturate(.7) hue-rotate(-15deg) contrast(.95)'},
+  {id:'retro',label:'Retro 70an',css:'sepia(.4) saturate(1.8) hue-rotate(-18deg) contrast(1.1) brightness(.98)'},
+  {id:'cinema',label:'Sinema',css:'contrast(1.1) saturate(1.2) sepia(.15) hue-rotate(-6deg)'},
+  {id:'drama',label:'Drama',css:'contrast(1.35) saturate(.9) brightness(.95)'},
+  {id:'mono',label:'Hitam putih',css:'grayscale(1) contrast(1.1)'},
+  {id:'noir',label:'Noir',css:'grayscale(1) contrast(1.5) brightness(.92)'},
+  {id:'duo',label:'Pink pop',css:'grayscale(1) contrast(1.1) sepia(1) hue-rotate(-50deg) saturate(3)'},
+  {id:'neg',label:'Negatif',css:'invert(1)'}
 ];
 const FMAP=Object.fromEntries(FILTERS.map(f=>[f.id,f]));
-const CTX_FILTER=(()=>{try{return 'filter' in document.createElement('canvas').getContext('2d')}catch(e){return false}})();
+const CTX_FILTER=(()=>{
+  try{
+    const c=document.createElement('canvas');c.width=c.height=1;
+    const x=c.getContext('2d');if(!('filter' in x))return false;
+    x.filter='invert(1)';x.fillStyle='#000';x.fillRect(0,0,1,1);
+    return x.getImageData(0,0,1,1).data[0]>200;
+  }catch(e){return false}
+})();
 const fcache=new WeakMap();
 function filtered(src){
   const fid=state.filter;
   if(fid==='none')return src;
   let m=fcache.get(src);if(!m){m={};fcache.set(src,m)}
   if(m[fid])return m[fid];
+  const f=FMAP[fid];
   const c=document.createElement('canvas');c.width=CW;c.height=CH;
   const x=c.getContext('2d');
-  if(CTX_FILTER){x.filter=FMAP[fid].css;x.drawImage(src,0,0,CW,CH);x.filter='none'}
+  if(CTX_FILTER){x.filter=f.css;x.drawImage(src,0,0,CW,CH);x.filter='none'}
   else{
     x.drawImage(src,0,0,CW,CH);
-    const im=x.getImageData(0,0,CW,CH),d=im.data,fn=FMAP[fid].px;
-    for(let i=0;i<d.length;i+=4){const o=fn(d[i],d[i+1],d[i+2]);d[i]=o[0];d[i+1]=o[1];d[i+2]=o[2]}
+    const im=x.getImageData(0,0,CW,CH),d=im.data;
+    const ops=f.ops||(f.ops=parseFilter(f.css)),p=[0,0,0];
+    for(let i=0;i<d.length;i+=4){
+      p[0]=d[i];p[1]=d[i+1];p[2]=d[i+2];
+      for(let k=0;k<ops.length;k++)ops[k](p);
+      d[i]=p[0];d[i+1]=p[1];d[i+2]=p[2];
+    }
     x.putImageData(im,0,0);
   }
   m[fid]=c;return c;
@@ -933,12 +1043,12 @@ async function savePng(){
 async function sharePng(){
   const b=await exportBlob();if(!b)return;
   const f=new File([b],'framepic.png',{type:'image/png'});
-  try{await navigator.share({files:[f],title:'Framepic'})}catch(e){if(!e||e.name!=='AbortError')toast('Tidak bisa membagikan, pakai Simpan PNG')}
+  try{await navigator.share({files:[f],title:'FramePic'})}catch(e){if(!e||e.name!=='AbortError')toast('Tidak bisa membagikan, pakai Simpan PNG')}
 }
 async function invite(){
   const url=location.origin+location.pathname+'?r='+state.code;
-  const text='Ayo foto bareng di Framepic! Kode ruangan: '+state.code;
-  if(navigator.share){try{await navigator.share({title:'Framepic',text,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+  const text='Ayo foto bareng di FramePic! Kode ruangan: '+state.code;
+  if(navigator.share){try{await navigator.share({title:'FramePic',text,url});return}catch(e){if(e&&e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(text+'\n'+url);toast('Tautan disalin')}catch(e){toast('Kodenya: '+state.code)}
 }
 
@@ -956,8 +1066,31 @@ async function onFile(){
   }catch(e){toast('Gambar tidak bisa dibaca')}
 }
 
+
+/* ---------- Intro ---------- */
+function intro(){
+  const el=$('#intro');if(!el)return;
+  const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let done=false;
+  const end=()=>{
+    if(done)return;done=true;
+    el.classList.add('leaving');
+    setTimeout(()=>el.remove(),reduce?350:1000);
+  };
+  el.addEventListener('pointerdown',end);
+  document.addEventListener('keydown',end,{once:true});
+  const tilt=$('#introTilt');
+  el.addEventListener('pointermove',e=>{
+    if(!tilt||reduce)return;
+    const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+    tilt.style.transform=`rotateY(${x*22}deg) rotateX(${-y*14}deg)`;
+  });
+  setTimeout(end,reduce?1800:5200);
+}
+
 /* ---------- Pasang event ---------- */
 function init(){
+  intro();
   $('#name').value=store.get('sb_name','');
   try{const t=JSON.parse(store.get('sb_turn','[]'));$('#turnUrl').value=t[0]||'';$('#turnUser').value=t[1]||'';$('#turnPass').value=t[2]||''}catch(e){}
   const r=new URLSearchParams(location.search).get('r');
